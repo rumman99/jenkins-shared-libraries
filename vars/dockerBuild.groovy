@@ -1,4 +1,4 @@
-def call(String build){
+def call(String projectName, String imageTag, String userName){
     echo 'Building the code with docker'
-    sh ${build}
+    sh "docker build -t ${userName}/${build}/${imageTag}"
 }
