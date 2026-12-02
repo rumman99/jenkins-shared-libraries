@@ -1,4 +1,4 @@
-def call(String dockerHubToken, String projectName, String imageTag){
+def call(String dockerHubToken, String projectName){
   echo 'Pushing the code to Docker Hub'
     withCredentials([usernamePassword(credentialsId: "${dockerHubToken}",
             usernameVariable: 'U', passwordVariable: 'P')]){
