@@ -1,0 +1,41 @@
+@Library('Shared') _
+
+pipeline {
+    agent { label 'agent1' }
+    
+    stages{
+        stage('Clone'){
+            steps{
+                script{
+                    clonePrivateRepo('git@github.com:rumman99/django-notes-app.git', 'main', 'Jenkins-master-key') # need to add jenkins main vm's private key in jenkins credential, public key in github project deployment key or global ssh
+                }
+            }
+        }
+        stage('Build'){
+            steps{
+                script{
+                    dockerBuild('django-notes-app', 'latest', 'rumman99')
+                }
+            }
+        }
+        stage('Test'){
+            steps{
+                echo 'Testing the code'
+            }
+        }
+        stage('Push to DockerHub'){
+            steps{
+                script{
+                    pushToDockerHub('dockerhub-token', 'django-notes-app') # need to add dockerhub token in jenkins credential if use docker hub
+                }
+            }
+        }
+        stage('Deploy'){
+            steps{
+                script{
+                    deployWithCompose() # project own docker compose will use
+                }
+            }
+        }
+    }
+}
